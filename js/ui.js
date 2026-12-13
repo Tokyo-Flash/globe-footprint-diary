@@ -31,8 +31,10 @@
     requestAnimationFrame(step);
   }
 
-  GlobeView.init($("globe"), v => { Timeline.pause(); showCard(v); });
-  Editor.init();
+  // 지구본/편집기 초기화가 실패해도 기록 로딩과 통계 표시는 계속 진행
+  try { GlobeView.init($("globe"), v => { Timeline.pause(); showCard(v); }); }
+  catch (e) { console.error("지구본 초기화 실패", e); }
+  try { Editor.init(); } catch (e) { console.error("편집기 초기화 실패", e); }
 
   function showCard(v) {
     if (!v || !v.arrive) return;
@@ -261,13 +263,22 @@
   });
 
   (async () => {
+    let loadError = null;
     try {
       await Store.load();
     } catch (e) {
       // 연결 정보가 잘못됐으면 데모로 폴백하고 이유 표시
-      $("demo-badge").textContent = e.message + " · 데모 모드로 열었어요";
-      await Store.disconnect();
+      loadError = e;
+      try { await Store.disconnect(); } catch (e2) { console.error(e2); }
     }
-    refresh(false);
+    try {
+      refresh(false);
+    } catch (e) {
+      console.error(e);
+      $("demo-badge").textContent = "기록을 불러오지 못했어요. 새로고침해 주세요.";
+      return;
+    }
+    if (loadError)
+      $("demo-badge").textContent = loadError.message + " · 데모 모드로 열었어요";
   })();
 })();

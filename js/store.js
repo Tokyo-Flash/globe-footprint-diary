@@ -15,7 +15,7 @@ window.Store = (() => {
       const saved = JSON.parse(localStorage.getItem(DEMO));
       if (Array.isArray(saved)) return sort(saved.map(norm));
     } catch (e) {}
-    return sort(window.DEMO_VISITS.map((v, i) => norm({ ...v, id: "demo-" + (i + 1) })));
+    return sort((window.DEMO_VISITS || window.VISITS || []).map((v, i) => norm({ ...v, id: "demo-" + (i + 1) })));
   }
   const saveDemo = () => localStorage.setItem(DEMO, JSON.stringify(visits));
 

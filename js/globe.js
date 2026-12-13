@@ -55,14 +55,14 @@ window.GlobeView = (() => {
   }
 
   function flyTo(v) {
-    if (v) globe.pointOfView({ lat: v.lat, lng: v.lng, altitude: 1.55 }, 1400);
+    if (v && globe) globe.pointOfView({ lat: v.lat, lng: v.lng, altitude: 1.55 }, 1400);
   }
   function toggleNight() {
     night = !night;
-    globe.globeImageUrl(TEX + (night ? "earth-night.jpg" : "earth-blue-marble.jpg"));
+    if (globe) globe.globeImageUrl(TEX + (night ? "earth-night.jpg" : "earth-blue-marble.jpg"));
     return night;
   }
-  function setAutoRotate(on) { globe.controls().autoRotate = on; }
+  function setAutoRotate(on) { if (globe) globe.controls().autoRotate = on; }
 
   return { init, render, flyTo, toggleNight, setAutoRotate };
 })();

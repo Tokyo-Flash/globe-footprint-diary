@@ -1,7 +1,7 @@
-// 데모 데이터 (Phase 2에서 Supabase 기록으로 교체)
+// 데모 샘플 데이터 (Supabase 미연결 시 사용)
 window.HOME_BASE = { city: "서울", country: "대한민국", iso: "KOR", lat: 37.5665, lng: 126.978 };
 
-window.VISITS = [
+window.DEMO_VISITS = [
   { city: "서울", country: "대한민국", iso: "KOR", lat: 37.5665, lng: 126.978,
     arrive: "2024-03-01T09:00", depart: "2024-03-05T18:00",
     title: "봄의 시작", memo: "한강 산책과 벚꽃 구경." },

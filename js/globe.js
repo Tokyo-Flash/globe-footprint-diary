@@ -18,6 +18,7 @@ window.GlobeView = (() => {
       .arcDashLength(0.5).arcDashGap(0.25).arcDashAnimateTime(2200)
       .pointColor(() => "#ffd166").pointAltitude(0.02).pointRadius(0.55)
       .onPointClick(onPointClick)
+      .onLabelClick(onPointClick)
       .ringColor(() => t => `rgba(255,90,90,${1 - t})`)
       .ringMaxRadius(4.5).ringPropagationSpeed(2.2).ringRepeatPeriod(900)
       .labelText("city").labelSize(1.5).labelDotRadius(0.35)

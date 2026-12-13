@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>3D 지구본 발자취 일기장</title>
+<link rel="stylesheet" href="css/style.css">
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/globe.gl@2.32.0/dist/globe.gl.min.js"></script>
+</head>
+<body>
+<div id="globe"></div>
+
+<header id="hud">
+  <div id="hud-date">—</div>
+  <div id="hud-place">—</div>
+  <div id="hud-day"></div>
+</header>
+
+<aside id="stats">
+  <div><b id="st-countries">0</b><span>국가</span></div>
+  <div><b id="st-cities">0</b><span>도시</span></div>
+  <div><b id="st-km">0</b><span>km</span></div>
+</aside>
+
+<div id="toolbar">
+  <button id="btn-night" title="낮/밤 전환">🌙</button>
+  <button id="btn-track" class="on" title="카메라 자동 추적">🎯</button>
+  <button id="btn-home" class="on" title="빈 날짜엔 기본 거주지 표시">🏠</button>
+  <button id="btn-list" title="기록 목록">☰</button>
+</div>
+
+<div id="drawer" hidden>
+  <h3>발자취 기록</h3>
+  <div id="drawer-list"></div>
+</div>
+
+<div id="card" hidden>
+  <button id="card-close">✕</button>
+  <h3 id="card-title"></h3>
+  <p id="card-meta"></p>
+  <p id="card-memo"></p>
+</div>
+
+<footer id="player">
+  <div id="player-row">
+    <button id="btn-prev" title="이전 방문지">⏮</button>
+    <button id="btn-play" title="재생/일시정지">▶</button>
+    <button id="btn-next" title="다음 방문지">⏭</button>
+    <input id="scrub" type="range" min="0" max="1000" value="0">
+    <select id="speed" title="배속">
+      <option value="1">1x</option>
+      <option value="2">2x</option>
+      <option value="5">5x</option>
+    </select>
+    <input id="jump" type="datetime-local" title="특정 시점으로 이동">
+  </div>
+  <div id="demo-badge">데모 모드 · 샘플 데이터</div>
+</footer>
+
+<script src="js/data.js"></script>
+<script src="js/globe.js"></script>
+<script src="js/timeline.js"></script>
+<script src="js/ui.js"></script>
+</body>
+</html>

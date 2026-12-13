@@ -1,6 +1,6 @@
 // 데이터층: 데모 모드(localStorage) ↔ Supabase 실제 기록 모드
 window.Store = (() => {
-  const CFG = "globe-sb-config", DEMO = "globe-demo-visits", HOME = "globe-home-base";
+  const CFG = "globe-sb-config", DEMO = "globe-real-visits-v1", HOME = "globe-home-base";
   let client = null, mode = "demo", visits = [];
 
   const cfg = () => { try { return JSON.parse(localStorage.getItem(CFG)); } catch (e) { return null; } };

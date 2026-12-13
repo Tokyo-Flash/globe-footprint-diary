@@ -95,10 +95,10 @@
   function badge() {
     $("demo-badge").textContent = Store.mode === "real"
       ? "내 기록 모드 · Supabase 연결됨"
-      : "데모 모드 · 샘플 데이터 (⚙️에서 Supabase 연결)";
+      : "실제 방문 기록";
     $("set-mode").textContent = Store.mode === "real"
       ? "지금은 내 기록 모드예요. 기록이 Supabase에 저장돼요."
-      : "지금은 데모 모드예요. 샘플 기록으로 둘러볼 수 있고, 추가·수정도 이 기기에만 저장돼요.";
+      : "실제 방문 기록이에요. 추가·수정은 이 기기에만 저장돼요.";
   }
   function refresh(keepTime) {
     renderDrawer(Store.visits);

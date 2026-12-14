@@ -4,6 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>3D 지구본 발자취 일기장</title>
+<link rel="icon" type="image/jpeg" href="globe-icon.jpg?v=20261214b">
+<link rel="apple-touch-icon" href="globe-icon.jpg?v=20261214b">
 <link rel="stylesheet" href="css/style.css?v=20261214-1">
 <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/globe.gl@2.32.0/dist/globe.gl.min.js"></script>
@@ -35,7 +37,7 @@ input,select,textarea{border-radius:12px!important}
 </style>
 </head>
 <body>
-<nav class="common-top" aria-label="공통 상단"><a href="https://tokyo-flash.github.io/Archive-Github.io/">← 사이트 모음</a><span>지구본 일기장</span></nav>
+<nav class="sa-topbar" aria-label="공통 상단"><span class="sa-brand">ARCHIVE<small>3D 지구본 발자취 일기장</small></span><a class="sa-back" href="https://tokyo-flash.github.io/Archive-Github.io/">← 사이트 모음</a></nav>
 
 <div id="globe"></div>
 
@@ -184,6 +186,19 @@ input,select,textarea{border-radius:12px!important}
 <script src="js/editor.js?v=20261214-1"></script>
 <script src="js/ui.js?v=20261214-1"></script>
 
-<div aria-label="버전 1.2.1" style="position:fixed;right:10px;bottom:10px;z-index:9999;padding:2px 8px;border:1px solid #e4e1da;border-radius:999px;background:#fff;color:#6e6c66;font:11px/1.5 -apple-system,BlinkMacSystemFont,sans-serif;pointer-events:none">v1.2.2</div>
+<div aria-label="버전 1.2.4" style="position:fixed;right:10px;bottom:10px;z-index:9999;padding:2px 8px;border:1px solid #e4e1da;border-radius:999px;background:#fff;color:#6e6c66;font:11px/1.5 -apple-system,BlinkMacSystemFont,sans-serif;pointer-events:none">v1.2.4</div>
+<!-- ARCHIVE 공통 상단·연한 색상 (2026-12-14) -->
+<style>
+:root{--sa-bg:#f6f5f2;--sa-card:#fff;--sa-border:#e4e1da;--sa-text:#2c2a26;--sa-sub:#6e6c66;--sa-accent:#5f8f7d;--sa-accent-soft:#eef4f1;--sa-accent-bg:#dcebe4;--sa-accent-bg-hover:#cfe2d8;--sa-accent-text:#2f5548;--accent:#5f8f7d;--primary:#5f8f7d;--primary-hover:#527f6f}
+.sa-topbar{position:sticky;top:0;z-index:1000;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;margin:0 0 12px;padding:calc(6px + env(safe-area-inset-top)) calc(16px + env(safe-area-inset-right)) 6px calc(16px + env(safe-area-inset-left));background:rgba(246,245,242,.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid var(--sa-border);border-radius:16px;box-sizing:border-box}
+.sa-brand{font-size:13px;font-weight:800;letter-spacing:.14em;white-space:nowrap;color:var(--sa-text)}
+.sa-brand small{display:block;font-size:11px;font-weight:600;letter-spacing:0;color:var(--sa-sub)}
+.sa-back{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid var(--sa-border);border-radius:999px;background:var(--sa-card);color:var(--sa-accent-text);font-size:14px;font-weight:700;text-decoration:none;white-space:nowrap}
+.sa-back:hover{background:var(--sa-accent-soft)}
+.btn:not(.ghost):not(.btn-ghost):not(.btn-danger),.btn-primary,.small-btn.primary,.filter-btn.active,.chip.active,.tab-btn.active,button.active,button.primary,#toolbar button.on{background:var(--sa-accent-bg)!important;border-color:#b9d2c7!important;color:var(--sa-accent-text)!important}
+.btn:not(.ghost):not(.btn-ghost):not(.btn-danger):hover,.btn-primary:hover,button.active:hover,button.primary:hover{background:var(--sa-accent-bg-hover)!important}
+:focus-visible{outline:3px solid rgba(95,143,125,.38)!important;outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+.sa-topbar{position:fixed;top:calc(8px + env(safe-area-inset-top));left:10px;right:10px;margin:0}#hud{top:calc(72px + env(safe-area-inset-top))!important}#stats{top:calc(72px + env(safe-area-inset-top))!important}#toolbar{top:calc(72px + env(safe-area-inset-top))!important}@media(max-width:640px){.sa-brand small{display:none}#stats{display:none}}</style>
 </body>
 </html>

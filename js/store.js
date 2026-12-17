@@ -10,12 +10,18 @@ window.Store = (() => {
     arrive: v.arrive, depart: v.depart, title: v.title || "", memo: v.memo || "",
     photos: Array.isArray(v.photos) ? v.photos.slice(0, 3) : [] });
 
-  function demoVisits() {
+  function demoVisits() {    
+    const seed = (window.DEMO_VISITS || window.VISITS || []).map((v, i) => norm({ ...v, id: "demo-" + (i + 1) }));
     try {
       const saved = JSON.parse(localStorage.getItem(DEMO));
-      if (Array.isArray(saved)) return sort(saved.map(norm));
+      if (Array.isArray(saved)) { 
+        const rows = saved.map(norm); 
+        const key = v => [v.city, v.arrive].join("|"); 
+        const seen = new Set(rows.map(key)); 
+        return sort(rows.concat(seed.filter(v => !seen.has(key(v))))); 
+      }
     } catch (e) {}
-    return sort((window.DEMO_VISITS || window.VISITS || []).map((v, i) => norm({ ...v, id: "demo-" + (i + 1) })));
+    return sort(seed);
   }
   const saveDemo = () => localStorage.setItem(DEMO, JSON.stringify(visits));
 

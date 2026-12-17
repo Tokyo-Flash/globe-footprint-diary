@@ -73,5 +73,8 @@ window.DEMO_VISITS = [
     title: "구이린 여행", memo: "11월, 약 4일. 날짜는 대략이에요." },
   { city: "시안", country: "중국", iso: "CHN", lat: 34.3416, lng: 108.9398,
     arrive: "2026-11-14T12:00", depart: "2026-12-14T12:00",
-    title: "지금 시안", memo: "구이린 다녀온 뒤 시안에 있어요." }
+    title: "지금 시안", memo: "구이린 다녀온 뒤 시안에 있어요." },
+{ city: "후쿠오카", country: "일본", iso: "JPN", lat: 33.5904, lng: 130.4017,
+    arrive: "2026-12-15T17:15", depart: "2026-12-18T18:15",
+    title: "후쿠오카 여행", memo: "시안에서 상하이를 거쳐 도착해 텐진에 머물렀어요."  }
 ].sort((a, b) => new Date(a.arrive) - new Date(b.arrive));

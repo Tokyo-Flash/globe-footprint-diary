@@ -76,5 +76,8 @@ window.DEMO_VISITS = [
     title: "지금 시안", memo: "구이린 다녀온 뒤 시안에 있어요." },
 { city: "후쿠오카", country: "일본", iso: "JPN", lat: 33.5904, lng: 130.4017,
     arrive: "2026-12-15T17:15", depart: "2026-12-18T18:15",
-    title: "후쿠오카 여행", memo: "시안에서 상하이를 거쳐 도착해 텐진에 머물렀어요."  }
+    title: "후쿠오카 여행", memo: "시안에서 상하이를 거쳐 도착해 텐진에 머물렀어요."  },
+  { city: "상하이", country: "중국", iso: "CHN", lat: 31.2304, lng: 121.4737,
+    arrive: "2026-12-18T19:30", depart: "2026-12-20T20:00",
+    title: "상하이 여행", memo: "후쿠오카에서 돌아와 상하이에 머문 뒤 시안으로 이동했어요." }
 ].sort((a, b) => new Date(a.arrive) - new Date(b.arrive));
